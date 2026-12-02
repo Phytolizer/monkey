@@ -4,7 +4,7 @@
 	"dependencies": [
 		{
 			"name": "glib",
-			"version>=": "2.78.0"
+			"version>=": "2.90.2"
 		},
 		{
 			"name": "hedley",
@@ -27,5 +27,5 @@
 			]
 		}
 	},
-	"builtin-baseline": "621b7abe07d61f565795d15fb829caf8dcde0c18"
+	"builtin-baseline": "6af24fcd31b5a05b2a2df14fe48b2e1f9411973e"
 }
