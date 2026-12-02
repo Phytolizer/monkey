@@ -10,7 +10,7 @@ on:
             - master
 
 env:
-    VCPKG_COMMIT: 621b7abe07d61f565795d15fb829caf8dcde0c18
+    VCPKG_COMMIT: 6af24fcd31b5a05b2a2df14fe48b2e1f9411973e
 
 jobs:
     lint:
