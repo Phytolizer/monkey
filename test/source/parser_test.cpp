@@ -24,7 +24,7 @@ namespace {
 void testIdentifierExpression(Expression* expression, const char* name) {
 	REQUIRE(expression != nullptr);
 	REQUIRE(expression->type == EXPRESSION_TYPE_IDENTIFIER);
-	auto* ident = reinterpret_cast<Identifier*>(expression);
+	const auto* ident = reinterpret_cast<Identifier*>(expression);
 
 	REQUIRE(std::string(ident->value) == std::string(name));
 	const StringPtr toklit{IdentifierTokenLiteral(ident)};
@@ -34,7 +34,7 @@ void testIdentifierExpression(Expression* expression, const char* name) {
 void testIntegerLiteralExpression(Expression* expression, int64_t value) {
 	REQUIRE(expression != nullptr);
 	REQUIRE(expression->type == EXPRESSION_TYPE_INTEGER_LITERAL);
-	auto* intlit = reinterpret_cast<IntegerLiteral*>(expression);
+	const auto* intlit = reinterpret_cast<IntegerLiteral*>(expression);
 
 	REQUIRE(intlit->value == value);
 	const StringPtr toklit{IntegerLiteralTokenLiteral(intlit)};
@@ -44,7 +44,7 @@ void testIntegerLiteralExpression(Expression* expression, int64_t value) {
 void testBooleanLiteralExpression(Expression* expression, bool value) {
 	REQUIRE(expression != nullptr);
 	REQUIRE(expression->type == EXPRESSION_TYPE_BOOLEAN_LITERAL);
-	auto* boolLit = reinterpret_cast<BooleanLiteral*>(expression);
+	const auto* boolLit = reinterpret_cast<BooleanLiteral*>(expression);
 
 	REQUIRE(boolLit->value == value);
 	const StringPtr toklit{BooleanLiteralTokenLiteral(boolLit)};
@@ -53,11 +53,11 @@ void testBooleanLiteralExpression(Expression* expression, bool value) {
 
 void testLiteralExpression(Expression* expression, TestValue value) {
 	REQUIRE(expression != nullptr);
-	if (auto* pText = nonstd::get_if<TestString>(&value)) {
+	if (const auto* pText = nonstd::get_if<TestString>(&value)) {
 		testIdentifierExpression(expression, pText->value);
-	} else if (auto* pInt = nonstd::get_if<TestInt>(&value)) {
+	} else if (const auto* pInt = nonstd::get_if<TestInt>(&value)) {
 		testIntegerLiteralExpression(expression, pInt->value);
-	} else if (auto* pBool = nonstd::get_if<TestBool>(&value)) {
+	} else if (const auto* pBool = nonstd::get_if<TestBool>(&value)) {
 		testBooleanLiteralExpression(expression, pBool->value);
 	} else {
 		FAIL("corrupt value");
@@ -91,7 +91,7 @@ void testLetStatement(Statement* statement, const char* name, TestValue value) {
 	const StringPtr toklit{StatementTokenLiteral(statement)};
 
 	REQUIRE(statement->type == STATEMENT_TYPE_LET);
-	auto* letStatement = reinterpret_cast<LetStatement*>(statement);
+	const auto* letStatement = reinterpret_cast<LetStatement*>(statement);
 	REQUIRE(std::string(letStatement->identifier->value) == std::string(name));
 
 	const StringPtr nameToklit{IdentifierTokenLiteral(letStatement->identifier)};
@@ -174,7 +174,7 @@ TEST_CASE("Return statements are parsed correctly", "[parser]") {
 
 	Statement* statement = program->statements.begin[0];
 	REQUIRE(statement->type == STATEMENT_TYPE_RETURN);
-	auto* returnStatement = reinterpret_cast<ReturnStatement*>(statement);
+	const auto* returnStatement = reinterpret_cast<ReturnStatement*>(statement);
 	const StringPtr toklit{ReturnStatementTokenLiteral(returnStatement)};
 	REQUIRE(std::string(toklit.get()) == std::string("return"));
 	testLiteralExpression(returnStatement->returnValue, value);
@@ -194,7 +194,7 @@ TEST_CASE("Identifier expressions are parsed correctly", "[parser]") {
 
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 	testIdentifierExpression(stmt->expression, "foobar");
 }
 
@@ -212,7 +212,7 @@ TEST_CASE("Integer literal expressions are parsed correctly", "[parser]") {
 
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 	testIntegerLiteralExpression(stmt->expression, 5); // NOLINT(readability-magic-numbers)
 }
 
@@ -236,7 +236,7 @@ TEST_CASE("Boolean literal expressions are parsed correctly", "[parser]") {
 
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 	testLiteralExpression(stmt->expression, expected);
 }
 
@@ -263,7 +263,7 @@ TEST_CASE("Prefix expressions are parsed correctly", "[parser]") {
 
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 	testPrefixExpression(stmt->expression, op, value);
 }
 
@@ -299,7 +299,7 @@ TEST_CASE("Infix expressions are parsed correctly", "[parser]") {
 
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 	testInfixExpression(stmt->expression, left, op, right);
 }
 
@@ -360,15 +360,15 @@ TEST_CASE("If-expressions are parsed correctly", "[parser]") {
 	REQUIRE(program != nullptr);
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 
 	REQUIRE(stmt->expression->type == EXPRESSION_TYPE_IF);
-	auto* ifExp = reinterpret_cast<IfExpression*>(stmt->expression);
+	const auto* ifExp = reinterpret_cast<IfExpression*>(stmt->expression);
 	testInfixExpression(ifExp->condition, TestString{"x"}, "<", TestString{"y"});
 
 	REQUIRE(ifExp->consequence->statements.length == 1);
 	REQUIRE(ifExp->consequence->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* body = reinterpret_cast<ExpressionStatement*>(ifExp->consequence->statements.begin[0]);
+	const auto* body = reinterpret_cast<ExpressionStatement*>(ifExp->consequence->statements.begin[0]);
 	testIdentifierExpression(body->expression, "x");
 
 	REQUIRE(ifExp->alternative == nullptr);
@@ -386,21 +386,21 @@ TEST_CASE("If/else-expressions are parsed correctly", "[parser]") {
 	REQUIRE(program != nullptr);
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 
 	REQUIRE(stmt->expression->type == EXPRESSION_TYPE_IF);
-	auto* ifExp = reinterpret_cast<IfExpression*>(stmt->expression);
+	const auto* ifExp = reinterpret_cast<IfExpression*>(stmt->expression);
 	testInfixExpression(ifExp->condition, TestString{"x"}, "<", TestString{"y"});
 
 	REQUIRE(ifExp->consequence->statements.length == 1);
 	REQUIRE(ifExp->consequence->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* body = reinterpret_cast<ExpressionStatement*>(ifExp->consequence->statements.begin[0]);
+	const auto* body = reinterpret_cast<ExpressionStatement*>(ifExp->consequence->statements.begin[0]);
 	testIdentifierExpression(body->expression, "x");
 
 	REQUIRE(ifExp->alternative != nullptr);
 	REQUIRE(ifExp->alternative->statements.length == 1);
 	REQUIRE(ifExp->alternative->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* alternativeBody =
+	const auto* alternativeBody =
 			reinterpret_cast<ExpressionStatement*>(ifExp->alternative->statements.begin[0]);
 	testIdentifierExpression(alternativeBody->expression, "y");
 }
@@ -417,17 +417,17 @@ TEST_CASE("Function literals are parsed correctly", "[parser]") {
 	REQUIRE(program != nullptr);
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 
 	REQUIRE(stmt->expression->type == EXPRESSION_TYPE_FUNCTION_LITERAL);
-	auto* lit = reinterpret_cast<FunctionLiteral*>(stmt->expression);
+	const auto* lit = reinterpret_cast<FunctionLiteral*>(stmt->expression);
 	REQUIRE(lit->parameters.length == 2);
 	testLiteralExpression(&lit->parameters.begin[0]->base, TestString{"x"});
 	testLiteralExpression(&lit->parameters.begin[1]->base, TestString{"y"});
 
 	REQUIRE(lit->body->statements.length == 1);
 	REQUIRE(lit->body->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* bodyStmt = reinterpret_cast<ExpressionStatement*>(lit->body->statements.begin[0]);
+	const auto* bodyStmt = reinterpret_cast<ExpressionStatement*>(lit->body->statements.begin[0]);
 	testInfixExpression(bodyStmt->expression, TestString{"x"}, "+", TestString{"y"});
 }
 
@@ -451,10 +451,10 @@ TEST_CASE("Function literal parameters are parsed correctly", "[parser]") {
 	REQUIRE(program != nullptr);
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 
 	REQUIRE(stmt->expression->type == EXPRESSION_TYPE_FUNCTION_LITERAL);
-	auto* lit = reinterpret_cast<FunctionLiteral*>(stmt->expression);
+	const auto* lit = reinterpret_cast<FunctionLiteral*>(stmt->expression);
 	REQUIRE(lit->parameters.length == expectedParams.size());
 	for (size_t i = 0; i < expectedParams.size(); ++i) {
 		testIdentifierExpression(&lit->parameters.begin[i]->base, expectedParams[i]);
@@ -475,10 +475,10 @@ TEST_CASE("Call expressions are parsed correctly", "[parser]") {
 	REQUIRE(program != nullptr);
 	REQUIRE(program->statements.length == 1);
 	REQUIRE(program->statements.begin[0]->type == STATEMENT_TYPE_EXPRESSION);
-	auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
+	const auto* stmt = reinterpret_cast<ExpressionStatement*>(program->statements.begin[0]);
 
 	REQUIRE(stmt->expression->type == EXPRESSION_TYPE_CALL);
-	auto* lit = reinterpret_cast<CallExpression*>(stmt->expression);
+	const auto* lit = reinterpret_cast<CallExpression*>(stmt->expression);
 	REQUIRE(lit->arguments.length == 3);
 	testLiteralExpression(lit->arguments.begin[0], TestInt{1});
 	testInfixExpression(lit->arguments.begin[1], TestInt{2}, "*", TestInt{3});

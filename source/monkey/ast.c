@@ -4,7 +4,6 @@
 #include "monkey/macros.h"
 #include "monkey/string.h"
 #include "monkey/token.h"
-#include "span.h"
 
 #include <assert.h>
 #include <stdbool.h>

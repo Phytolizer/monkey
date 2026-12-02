@@ -1,6 +1,7 @@
 #pragma once
 
 #include <catch2/catch_tostring.hpp>
+#include <cstdint>
 #include <cstdlib>
 #include <memory>
 #include <nonstd/variant.hpp>
@@ -8,6 +9,7 @@
 #include <string>
 
 extern "C" {
+#include <monkey.h>
 #include <monkey/ast.h>
 #include <monkey/environment.h>
 #include <monkey/lexer.h>
@@ -15,6 +17,7 @@ extern "C" {
 #include <monkey/parser.h>
 #include <monkey/stream.h>
 #include <monkey/string.h>
+#include <monkey/token.h>
 }
 
 struct StringDeleter {

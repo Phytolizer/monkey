@@ -16,7 +16,7 @@ extern "C" {
 
 TEST_CASE("AST can be pretty-printed", "[ast]") {
 	const MonkeyPtr monkey{CreateMonkey()};
-	Statement* rawStatements[] = {
+	const Statement* rawStatements[] = {
 			&CreateLetStatement(Token{TOKEN_TYPE_LET, MonkeyStrdup("let")},
 					CreateIdentifier(
 							Token{TOKEN_TYPE_IDENT, MonkeyStrdup("myVar")}, MonkeyStrdup("myVar")),

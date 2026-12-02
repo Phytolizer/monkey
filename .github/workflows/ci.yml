@@ -74,7 +74,7 @@ jobs:
               uses: codecov/codecov-action@v7
               with:
                   token: ${{ secrets.CODECOV_TOKEN }}
-                  file: build/coverage/coverage.info
+                  files: build/coverage/coverage.info
 
     sanitize:
         needs: [lint]
@@ -89,7 +89,7 @@ jobs:
               with:
                   committish: "${{ env.VCPKG_COMMIT }}"
                   cache-key: vcpkg-sanitize2
-                  cache-version: 3
+                  cache-version: 4
 
             - name: Configure
               run: cmake --preset=ci-sanitize
@@ -134,7 +134,7 @@ jobs:
               with:
                   committish: ${{ env.VCPKG_COMMIT }}
                   cache: true
-                  cache-version: 2
+                  cache-version: 3
 
             - name: Configure
               shell: pwsh

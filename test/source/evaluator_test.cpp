@@ -39,9 +39,9 @@ void testNullObject(const Object* object) {
 }
 
 void testObject(const Object* object, TestValue expected) {
-	if (auto* pInt = nonstd::get_if<TestInt>(&expected)) {
+	if (const auto* pInt = nonstd::get_if<TestInt>(&expected)) {
 		testIntegerObject(object, pInt->value);
-	} else if (auto* pBool = nonstd::get_if<TestBool>(&expected)) {
+	} else if (const auto* pBool = nonstd::get_if<TestBool>(&expected)) {
 		testBooleanObject(object, pBool->value);
 	} else if (nonstd::get_if<TestNull>(&expected) != nullptr) {
 		testNullObject(object);
@@ -236,7 +236,7 @@ TEST_CASE("Function object", "[evaluator]") {
 	const ObjectPtr evaluated = testEval(monkey.get(), INPUT);
 	REQUIRE(evaluated.get() != nullptr);
 	REQUIRE(evaluated->type == OBJECT_TYPE_FUNCTION);
-	FunctionObject* func = reinterpret_cast<FunctionObject*>(evaluated.get());
+	const FunctionObject* func = reinterpret_cast<FunctionObject*>(evaluated.get());
 	REQUIRE(func->parameters.length == 1);
 	const StringPtr paramStr{IdentifierString(func->parameters.begin[0])};
 	CHECK(paramStr.get() == std::string("x"));

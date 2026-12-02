@@ -9,6 +9,7 @@ Checks: |
     -bugprone-macro-parentheses,
     -bugprone-sizeof-expression,
     -bugprone-easily-swappable-parameters,
+    -bugprone-multi-level-implicit-pointer-conversion,
     concurrency-*,
     misc-*,
     portability-*,
@@ -17,8 +18,12 @@ Checks: |
     -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
     -readability-identifier-length,
     -readability-function-cognitive-complexity,
+    -readability-trailing-comma,
+    -readability-implicit-bool-conversion,
+    -readability-math-missing-parentheses,
     -clang-analyzer-valist.Uninitialized,
     -misc-no-recursion,
+    -portability-avoid-pragma-once,
 WarningsAsErrors: ""
 CheckOptions:
     - key: "bugprone-argument-comment.StrictMode"

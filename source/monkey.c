@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-MONKEY_INTERNAL const char LIBRARY_NAME[] = "Monkey";
+MONKEY_FILE_LOCAL const char LIBRARY_NAME[] = "Monkey";
 
 typedef struct {
 	Monkey base;
