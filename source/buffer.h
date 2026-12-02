@@ -13,8 +13,7 @@
 		size_t capacity; \
 	}
 
-#define BUFFER_INIT \
-	{ NULL, 0, 0 }
+#define BUFFER_INIT {NULL, 0, 0}
 
 #define BUFFER_FREE(buffer) free(buffer.data)
 
